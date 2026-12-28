@@ -1,0 +1,38 @@
+Rules & Constraints
+Allowed functions: malloc, calloc, realloc, free, printf, isdigit, write. Only standard C/C++ library functions explicitly allowed by the subject prompt may be used.
+
+Assignment
+
+Assignment name  : vbc
+Expected files   : *.c *.h
+Allowed functions: malloc, calloc, realloc, free, printf, isdigit, write
+--------------------------------------------------------------------------------
+
+Write a program that will print the result of a math expression given as argument.
+- You must handle the operations + and * and parentheses '(' and ')'.
+- You don't have to handle whitespaces in the expression.
+- All the values in the expression will be single digits between 0 and 9 inclusive.
+- In case of an unexpected symbol or inappropriate parenthesis, print "Unexpected token '%c'\n" and exit with code 1 (if the symbol is the end of input, print "Unexpected end of input\n").
+- In case of a syscall failure, exit with code 1.
+
+Function signature
+
+int main(int argc, char **argv); 
+
+Examples
+Input
+./vbc '3+4*5' | cat -e
+Output
+23$
+Input
+./vbc '(3+4)*5' | cat -e
+Output
+35$
+Input
+./vbc '1+' | cat -e
+Output
+Unexpected end of input$
+Input
+./vbc '1+2)' | cat -e
+Output
+Unexpected token ')'$

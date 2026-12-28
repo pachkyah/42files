@@ -1,0 +1,34 @@
+Rules & Constraints
+Allowed functions: malloc, free, write, close, fork, waitpid, signal, kill, exit, chdir, execve, dup, dup2, pipe, strcmp, strncmp. Only standard C/C++ library functions explicitly allowed by the subject prompt may be used.
+
+Assignment
+
+Assignment name  : microshell
+Expected files   : microshell.c
+Allowed functions: malloc, free, write, close, fork, waitpid, signal, kill, exit, chdir, execve, dup, dup2, pipe, strcmp, strncmp
+--------------------------------------------------------------------------------
+
+Write a program that will behave like executing a shell command:
+- The command line to execute will be the arguments of this program.
+- Executable's path will be absolute or relative, but your program must not build a path (from the PATH variable for example).
+- You must implement "|" and ";" like in bash.
+- You must implement the built-in command cd only with a path as argument (no '-' or without parameters):
+  - if cd has the wrong number of arguments, print in STDERR "error: cd: bad arguments\n"
+  - if cd failed, print in STDERR "error: cd: cannot change directory to path_to_change\n"
+- If a system call, except execve and chdir, returns an error, immediately print "error: fatal\n" in STDERR and exit.
+- If execve failed, print "error: cannot execute executable_that_failed\n" in STDERR.
+- Your program must be able to manage hundreds of "|" even if open files are limited to less than 30.
+
+Function signature
+
+int main(int argc, char **argv, char **envp); 
+
+Examples
+Input
+./microshell /bin/ls "|" /usr/bin/grep microshell ";" /bin/echo i love my microshell
+Output
+microshell i love my microshell
+Input
+./microshell cd /nonexistent
+Output
+error: cd: cannot change directory to /nonexistent

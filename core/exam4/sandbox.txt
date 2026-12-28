@@ -1,0 +1,46 @@
+Rules & Constraints
+Allowed functions: fork, waitpid, exit, alarm, sigaction, kill, printf, strsignal, errno, sigaddset, sigemptyset, sigfillset, sigdelset, sigismember. Only standard C/C++ library functions explicitly allowed by the subject prompt may be used.
+
+Assignment
+
+Assignment name  : sandbox
+Expected files   : sandbox.c
+Allowed functions: fork, waitpid, exit, alarm, sigaction, kill, printf, strsignal, errno, sigaddset, sigemptyset, sigfillset, sigdelset, sigismember
+--------------------------------------------------------------------------------
+
+Write the following function:
+#include <stdbool.h>
+int sandbox(void (*f)(void), unsigned int timeout, bool verbose);
+
+This function must test if the function f is a nice function or a bad function:
+- Return 1 if f is nice
+- Return 0 if f is bad
+- Return -1 in case of an error in your sandbox function
+
+A function is considered bad if it is terminated or stopped by a signal (segfault, abort...), if it exits with any exit code other than 0, or if it times out.
+
+If verbose is true, you must write the appropriate message among the following:
+- "Nice function!\n"
+- "Bad function: exited with code <exit_code>\n"
+- "Bad function: <signal description>\n"
+- "Bad function: timed out after <timeout> seconds\n"
+
+You must not leak processes (even in zombie state).
+
+Function signature
+
+int sandbox(void (*f)(void), unsigned int timeout, bool verbose); 
+
+Examples
+Input
+sandbox(nice_fn, 5, true);
+Output
+1 ("Nice function!\n")
+Input
+sandbox(segfault_fn, 5, true);
+Output
+0 ("Bad function: Segmentation fault\n")
+Input
+sandbox(infinite_loop_fn, 2, true);
+Output
+0 ("Bad function: timed out after 2 seconds\n")

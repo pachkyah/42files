@@ -1,0 +1,40 @@
+Rules & Constraints
+Allowed functions: getc, ungetc, printf, malloc, calloc, realloc, free, isdigit, fscanf, write. Only standard C/C++ library functions explicitly allowed by the subject prompt may be used.
+Assignment
+
+Assignment name  : argo
+Expected files   : argo.c
+Allowed functions: getc, ungetc, printf, malloc, calloc, realloc, free, isdigit, fscanf, write
+--------------------------------------------------------------------------------
+
+Write a function argo that will parse a JSON file into the AST structure declared in argo.h:
+int argo(json *dst, FILE *stream);
+
+- dst is the pointer to the AST that you will create.
+- stream is the file to parse (see man FILE).
+- Your function will return 1 for success and -1 for failure.
+- If an unexpected token is found, print the following message in stdout:
+  "Unexpected token '%c'\n"
+  or if the token is EOF:
+  "Unexpected end of input\n"
+- Only handle numbers (basic ints like scanf("%d")), strings, and maps.
+- Handle escaping in strings only for backslashes and quotation marks (no \n, \u, ...).
+- Don't handle spaces - consider them as invalid tokens.
+
+Function signature
+
+int argo(json *dst, FILE *stream); 
+
+Examples
+Input
+echo -n '{"tomatoes":42,"potatoes":234}' | ./argo /dev/stdin | cat -e
+Output
+{"tomatoes":42,"potatoes":234}$
+Input
+echo -n '"unfinished string' | ./argo /dev/stdin | cat -e
+Output
+Unexpected end of input$
+Input
+echo -n '{"no value?":}' | ./argo /dev/stdin | cat -e
+Output
+Unexpected token '}'$
