@@ -1,5 +1,12 @@
 #include "PhoneBook.hpp"
 
+/**
+ * @brief Main entry point for the My Awesome PhoneBook application.
+ * 
+ * Provides an interactive loop handling ADD, SEARCH, and EXIT commands.
+ * 
+ * @return int Exit status code (0 on success).
+ */
 int main() {
     PhoneBook phoneBook;
     std::string command;

@@ -1,9 +1,19 @@
 #include "PhoneBook.hpp"
 #include <sstream>
 
+/**
+ * @brief Construct a new Phone Book:: Phone Book object.
+ */
 PhoneBook::PhoneBook() : _totalContacts(0), _oldestIndex(0) {}
+
+/**
+ * @brief Destroy the Phone Book:: Phone Book object.
+ */
 PhoneBook::~PhoneBook() {}
 
+/**
+ * @brief Prompts user for new contact details and adds it to the phonebook.
+ */
 void PhoneBook::addContact() {
     Contact newContact;
 
@@ -18,6 +28,9 @@ void PhoneBook::addContact() {
     std::cout << "Contact successfully added!" << std::endl;
 }
 
+/**
+ * @brief Displays the list of all contacts and allows viewing details of a specific index.
+ */
 void PhoneBook::searchContact() const {
     if (_totalContacts == 0) {
         std::cout << "Phonebook is empty." << std::endl;

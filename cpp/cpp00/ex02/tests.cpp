@@ -13,6 +13,13 @@
 #include "Account.hpp"
 
 
+/**
+ * @brief Main entry point for the Account test suite.
+ * 
+ * Simulates multiple account creations, deposits, withdrawals, and status displays.
+ * 
+ * @return int Exit status code (0 on success).
+ */
 int		main( void ) {
 
 	typedef std::vector<Account::t>							  accounts_t;
